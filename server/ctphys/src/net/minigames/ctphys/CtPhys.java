@@ -131,6 +131,7 @@ public class CtPhys {
         }
         lastPos.keySet().retainAll(online);
         vel.keySet().retainAll(online);
+        clearFallImmunity();
         if (!ENABLED) return;
         try {
             physics(s);
@@ -139,6 +140,21 @@ public class CtPhys {
                 System.err.println("[ctphys] physics error: " + t);
                 t.printStackTrace();
             }
+        }
+    }
+
+    /**
+     * The ct mod cancels fall damage for any player in its "pulledThisTick" / "climbingWall" sets,
+     * but only ever clears pulledThisTick when someone presses the active-pull key again - so one
+     * R-pull leaves that player immune to fall damage indefinitely. Clear both every tick so fall
+     * damage always applies.
+     */
+    static void clearFallImmunity() {
+        try {
+            Object m = mgr();
+            clearState(m, "pulledThisTick", "climbingWall");
+        } catch (Throwable t) {
+            if (errors++ % 400 == 0) System.err.println("[ctphys] clearFallImmunity: " + t);
         }
     }
 

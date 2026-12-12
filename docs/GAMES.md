@@ -115,4 +115,7 @@ server-side mod **ctphys** (`server/ctphys`, clients do NOT need it) for the phy
 - **Stop:** `/function minigames:stop` removes every chain instantly.
 - Admin: `/ctphys status` (links + distances), `/ctphys set <length|stiff|damp|maximp|slack> <v>`,
   `/ctphys on|off`, `/ctphys chainall`, `/ctphys release`.
+- Fall damage always applies: ctphys clears the ct mod's sticky "being pulled" flag every tick (the
+  mod otherwise leaves a player immune to fall damage after anyone R-pulls them). A chain that
+  catches you mid-fall still cancels the fall, like a rope would.
 - ctphys sets the ct mod's own `maxChainLength` to 128 so its weaker per-link pull stays out of the way.
