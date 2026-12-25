@@ -1,6 +1,6 @@
 # Party Minigames for Minecraft 1.20.1
 
-A suite of five PvP party minigames built as a **vanilla datapack** for a
+A suite of seven party minigames built as a **datapack** for a
 **Forge 1.20.1** server, plus the small toolkit to run and reset it. Designed
 for a group of friends (~2–8 players) and easy for other server owners to
 deploy.
@@ -12,6 +12,8 @@ deploy.
 | 🟫 **Block Shuffle** | `/function blockshuffle:start` | Stand on your random block before the timer; last one standing wins |
 | 👑 **Boss Hunt** | `/function boss_hunt:start_boss` | One scaled boss vs. everyone; kill it or it survives 10 min |
 | 🥔 **Hot Potato** | `/function hotpotato:start` | Pass the bomb by tagging; holder loses a life when it blows |
+| 🌀 **Random Gravity** | `/function randomgravity:start` | Every player gets their own gravity direction, re-rolled on a timer *(needs four mods on server and clients, see `server/mods.md`)* |
+| ⛓️ **Chained Together** | `/function chainedtogether:start` | Everyone is teleported to you and chained to everyone else with a hard max length and real pull/push physics; `minigames:stop` frees everyone instantly *(needs the Chained Together mod on server **and** clients, plus the server-side `ctphys` mod; see `server/mods.md`)* |
 
 Run **`/function minigames:help`** in-game for a clickable menu. Only one game
 runs at a time; `/function minigames:stop` ends it and resets everyone.
@@ -46,7 +48,8 @@ the server's versions, then join the whitelist. See **[docs/PLAYERS.md](docs/PLA
 - Minecraft Java Edition **1.20.1**
 - **Forge 1.20.1** (tested on `47.4.10`)
 - **Java 17+** on the server
-- The datapack needs **no mods** to function; the Upgrader and YYZS Backpack mods
+- The core games (Circle/Mole Hunt, Block Shuffle, Boss Hunt, Hot Potato) need **no mods**. Random Gravity and
+  Chained Together need the mods listed in `server/mods.md` (`ctphys` is built from `server/ctphys/` with `build.sh`); the Upgrader and YYZS Backpack mods
   add the gambler/backpack items if installed (`server/mods.md`).
 
 ## Notes & credits
